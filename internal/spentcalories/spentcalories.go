@@ -26,7 +26,7 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	if len(parts) != 3 {
 		// в ТЗ не указанно конретно как выходить или что возвращать из функции при данной ошибке поэтому просто возвращаю нули по анологии со следующими ошибками
 		return 0, "", 0, errors.New("неверный формат данных: ожидается - «шаги, вид активности, продолжительность»")
-		// или «return 0, "", 0, nil»
+
 	}
 
 	// записываем в переменную steps первый элемент слайса parts с типом int
@@ -106,7 +106,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	hours := duration.Hours()
 
 	return fmt.Sprintf(
-		"Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f",
+		"Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",
 		activity, hours, dist, speed, calories,
 	), nil
 }

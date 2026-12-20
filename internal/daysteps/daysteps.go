@@ -3,7 +3,6 @@ package daysteps
 import (
 	"errors"
 	"fmt"
-	"log"
 	"strconv"
 	"strings"
 	"time"
@@ -40,7 +39,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 
 	// проверка того что кол-во шагов больше нуля
 	if steps <= 0 {
-		return 0, 0, fmt.Errorf("кол-во шагов должно быть больше 0: %w", err)
+		return 0, 0, errors.New("количество шагов должно быть больше 0")
 	}
 
 	// преобразование второго элемента слайса parts в тип time
@@ -48,6 +47,9 @@ func parsePackage(data string) (int, time.Duration, error) {
 	// проверка того что преобразование строки в тип time прошло успешон
 	if err != nil {
 		return 0, 0, fmt.Errorf("не удалось преобразовать продолжительность прогулки: %w", err)
+	}
+	if duration <= 0 {
+		return 0, 0, errors.New("продолжительность должна быть больше 0")
 	}
 
 	return steps, duration, nil
@@ -60,8 +62,8 @@ func DayActionInfo(data string, weight, height float64) string {
 	steps, duration, err := parsePackage(data)
 	// проверка наличия ошибки при вызове функции parsePackage()
 	if err != nil {
-		log.Println(err)
-		// либо fmt.Println(err)
+		fmt.Println(err)
+		// либо log.Println(err)
 		return ""
 	}
 	// проверка того что бы значение steps было больше нуля
@@ -77,10 +79,10 @@ func DayActionInfo(data string, weight, height float64) string {
 	// проверка наличия ошибки при вызове функции WalkingSpentCalories()
 	// "если нужна" просто в ТЗ не указанно что ее нужно добавлять
 	if err != nil {
-		log.Println(err)
+		fmt.Println(err)
 		return ""
 	}
 
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.", steps, distanceInKm, calories)
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", steps, distanceInKm, calories)
 
 }
